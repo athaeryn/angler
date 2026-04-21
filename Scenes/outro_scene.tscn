@@ -1,0 +1,298 @@
+[gd_scene format=3 uid="uid://8lqmc6bf00vc"]
+
+[ext_resource type="Script" uid="uid://bho8tqq06iw88" path="res://Scripts/outro_scene.gd" id="1_yicnu"]
+[ext_resource type="PackedScene" uid="uid://drpek3dh82o7w" path="res://Scenes/water.tscn" id="3_dto2t"]
+[ext_resource type="PackedScene" uid="uid://w0mn6yo2t4ep" path="res://Assets/Models/Boat/boat.glb" id="4_gfv4r"]
+[ext_resource type="PackedScene" uid="uid://djqal5uns3ndi" path="res://Scenes/ufo.tscn" id="5_j2k1i"]
+[ext_resource type="FontFile" uid="uid://mxiko752deu" path="res://Assets/Fonts/PicNic-Regular.otf" id="7_ofglr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_geirw"]
+
+[sub_resource type="Sky" id="Sky_hwjxs"]
+sky_material = SubResource("ProceduralSkyMaterial_geirw")
+
+[sub_resource type="Environment" id="Environment_rsiac"]
+background_mode = 2
+sky = SubResource("Sky_hwjxs")
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.66
+fog_enabled = true
+fog_light_color = Color(0.46308833, 0.56665164, 0.63496274, 1)
+fog_sun_scatter = 0.1
+fog_density = 0.0824
+fog_height = 1.0
+fog_height_density = 0.3878
+
+[sub_resource type="Animation" id="Animation_7hyi1"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UFO:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-17.487959, 0, 0, 0.83333343, -0.94818246),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UFO:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-9.201709, 0, 0, 0.83333343, 2.3554194),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UFO:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.102659225, 0, 0, 0.83333343, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UFO:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node3D/Camera3D:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Node3D/Camera3D:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Node3D/Camera3D:position:z")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(30, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Panel:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_j2k1i"]
+resource_name = "outro"
+length = 12.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UFO:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 0, 2),
+"points": PackedFloat32Array(-17.487959, 0, 0, 0.8333333, -0.0024757385, -17.487959, -0.83333343, 0, 0, 0, -17.487959, -0.12777774, 0, 0, 0, -17.487959, -0.83333343, 0, 0, 0, -17.487959, -0.2055556, 0, 0, 0),
+"times": PackedFloat32Array(0, 5.0000005, 6.5666666, 8.033334, 9.266667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UFO:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2),
+"points": PackedFloat32Array(-9.201709, 0, 0, 1.9, 0.8444176, 5.750635, -0.83333343, -1.850759, 0.26111102, 0.5799042, 5.382271, -0.26111102, 0, 0.24444453, 0, 5.750635, -0.24444453, -0.17092888, 0.2055556, 0.14373563, 7.270258, -0.20000076, -0.48575974, 0, 0),
+"times": PackedFloat32Array(0, 5.0000005, 6.5666666, 8.033334, 9.266667)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UFO:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 2, 2),
+"points": PackedFloat32Array(-0.102659225, 0, 0, 0.83333343, 0, -0.102659225, -0.83333343, 0, 0, 0, -0.102659225, -0.12777774, 0, 0, 0, -0.102659225, -0.4886301, -0.17695618, 0.7666664, 0.2776463, 30.511099, -0.2055556, -5.102293, 0, 0),
+"times": PackedFloat32Array(0, 5.0000005, 6.5666666, 8.033334, 9.266667)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UFO:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 8, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0), Vector3(0, 12.566371, 0), Vector3(0, 18.849556, 0)]
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node3D/Camera3D:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.72777784, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.366667)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Node3D/Camera3D:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.72777784, 0, 0, 0),
+"times": PackedFloat32Array(0, 4.366667)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Node3D/Camera3D:position:z")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(30, -0.24998978, 0.02513983, 5, -0.50281715, 20, -4.3, -0.116651535, 0, 0),
+"times": PackedFloat32Array(0, 10)
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Panel:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4.366667, 6.666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s6whm"]
+_data = {
+&"RESET": SubResource("Animation_7hyi1"),
+&"outro": SubResource("Animation_j2k1i")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2k1i"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="OutroScene" type="Node3D" unique_id=49816011]
+script = ExtResource("1_yicnu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1839632604]
+environment = SubResource("Environment_rsiac")
+
+[node name="OutroAnimation" type="AnimationPlayer" parent="." unique_id=1263700762]
+libraries/ = SubResource("AnimationLibrary_s6whm")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=224680459]
+transform = Transform3D(0.8319057, 0, -0.55491704, 0, 1, 0, 0.55491704, 0, 0.8319057, -8.649, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1588648599]
+transform = Transform3D(0.9638457, 0.013324113, 0.2661282, -0.013822586, 0.9999045, 1.4517663e-09, -0.26610282, -0.003678582, 0.96393776, 0, 0, 30)
+
+[node name="Water" parent="." unique_id=1503870699 instance=ExtResource("3_dto2t")]
+
+[node name="boat" parent="." unique_id=328070277 instance=ExtResource("4_gfv4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83122826, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="boat" unique_id=891174910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.013098, 3.7557116, 0)
+
+[node name="UFO" parent="." unique_id=1636449107 instance=ExtResource("5_j2k1i")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -17.487959, -9.201709, -0.102659225)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1947124529]
+follow_viewport_enabled = true
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1153941157]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+theme_override_styles/panel = SubResource("StyleBoxFlat_j2k1i")
+
+[node name="Title - ANGLER" type="Label" parent="CanvasLayer/Panel" unique_id=1869980456]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -406.40002
+offset_top = -127.0
+offset_right = 406.40002
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34802583, 0.7653079, 0.6211321, 1)
+theme_override_fonts/font = ExtResource("7_ofglr")
+theme_override_font_sizes/font_size = 231
+text = "Angler"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/Title - ANGLER" unique_id=715470616]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = 31.0
+offset_right = 75.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "a game by Athæryn
+for Ludum Dare 59"
+horizontal_alignment = 1

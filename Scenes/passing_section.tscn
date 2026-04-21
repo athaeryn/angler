@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bj5sr4u1g8yiy"]
+
+[ext_resource type="Script" uid="uid://df4mei0hqdt3o" path="res://Scripts/passing_section.gd" id="1_uk0gv"]
+
+[node name="PassingSection" type="Node3D" unique_id=1460493853]
+script = ExtResource("1_uk0gv")

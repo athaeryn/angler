@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://crrakc32rdxc"]
+
+[ext_resource type="PackedScene" uid="uid://ebvbvyiosqw2" path="res://Assets/Models/goggles.glb" id="1_u5kg4"]
+
+[node name="Camera3D" type="Camera3D" unique_id=1306493268]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+fov = 80.0
+near = 0.001
+
+[node name="goggles" parent="." unique_id=2021114775 instance=ExtResource("1_u5kg4")]
+transform = Transform3D(1.9389999, 0, 0, 0, -8.4756365e-08, -1.9389997, 0, 1.9389997, -8.4756365e-08, 0, 0.0035104305, -0.00042279437)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=346696210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007779449, 0.00497853, 0.027879775)
+light_color = Color(0.31199998, 0.48, 0.3204, 1)
+omni_range = 0.13783592

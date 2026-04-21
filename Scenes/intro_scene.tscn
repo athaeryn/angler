@@ -1,0 +1,534 @@
+[gd_scene format=3 uid="uid://b7ys8un70mffh"]
+
+[ext_resource type="Script" uid="uid://c017baaabimov" path="res://Scripts/intro_scene.gd" id="1_3va54"]
+[ext_resource type="Script" uid="uid://c70cflnd263qs" path="res://Scenes/intro_camera.gd" id="2_m5wfd"]
+[ext_resource type="PackedScene" uid="uid://drpek3dh82o7w" path="res://Scenes/water.tscn" id="3_y54cu"]
+[ext_resource type="PackedScene" uid="uid://w0mn6yo2t4ep" path="res://Assets/Models/Boat/boat.glb" id="4_okx0l"]
+[ext_resource type="PackedScene" uid="uid://cthd53rh5wken" path="res://Assets/Models/Machine/machine.glb" id="5_5aqi8"]
+[ext_resource type="PackedScene" uid="uid://cxgra1u6evbap" path="res://Assets/Models/Diver/Rough/diver_rough.glb" id="6_rab43"]
+[ext_resource type="FontFile" uid="uid://mxiko752deu" path="res://Assets/Fonts/PicNic-Regular.otf" id="7_b2apm"]
+[ext_resource type="FontFile" uid="uid://7jntr25mf3l3" path="res://Assets/Fonts/LibreBaskerville-Regular.otf" id="8_r4p5a"]
+[ext_resource type="AudioStream" uid="uid://cnoawltovuln4" path="res://Assets/Audio/splash_04.ogg" id="9_m5wfd"]
+[ext_resource type="AudioStream" uid="uid://cxlyw7pqv1gcb" path="res://Assets/Audio/gulls_and_waves.ogg" id="10_y54cu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_geirw"]
+
+[sub_resource type="Sky" id="Sky_hwjxs"]
+sky_material = SubResource("ProceduralSkyMaterial_geirw")
+
+[sub_resource type="Environment" id="Environment_rsiac"]
+background_mode = 2
+sky = SubResource("Sky_hwjxs")
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.66
+fog_enabled = true
+fog_light_color = Color(0.46308833, 0.56665164, 0.63496274, 1)
+fog_sun_scatter = 0.1
+fog_density = 0.0824
+fog_height = 1.0
+fog_height_density = 0.3878
+
+[sub_resource type="Animation" id="Animation_rsiac"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig/TargetTrack/Camera3D:rotation:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-0.19198622]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraRig:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-8.786, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraRig:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.154, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CameraRig:position:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(15.695, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Subtitles/Panel/SubtitleLabel:text")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("diver_rough:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("diver_rough:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-7.9689083, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("diver_rough:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.8516978, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("diver_rough:position:z")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1.0212405, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("diver_rough:rotation:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-4.9303807e-32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("diver_rough:rotation:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1.5707964, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("IntroText:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("IntroText/PressSpace:modulate:a")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("boat/machine:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-8.87, -3.381, 0)]
+}
+tracks/14/type = "method"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath(".")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_3bmuq"]
+resource_name = "intro_fly"
+length = 33.366665
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig/TargetTrack/Camera3D:rotation:z")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8.566667, 15.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.192, -0.192, 0.0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraRig:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 0),
+"points": PackedFloat32Array(-8.786, -0.32533216, 0.016113903, 4.8333335, -0.239398, -20.87373, -4.0222225, 0, 3.0666666, 0, -9.499679, -2.9900265, -3.1025622, 2.9666672, 3.0783238, -4.3828144, -1.3333321, -0.13409042, 0, 0),
+"times": PackedFloat32Array(0, 12.066667, 21.266666, 30.033333)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraRig:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 0),
+"points": PackedFloat32Array(0.154, -0.25, 0, 0.25, 0, 0.154, -2.011283, 0.015105028, 6.0999994, -0.045811884, 1.4302754, -1.5333333, -0.10892146, 1.4611111, 0.1037911, 1.4302754, -1.3166668, 0, 0, 0),
+"times": PackedFloat32Array(0, 12.066667, 21.266666, 30.033333)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CameraRig:position:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2, 3, 0),
+"points": PackedFloat32Array(15.695, -0.24999224, 0.008928831, 9.833333, -0.35121155, -0.01890564, -4.0018125, 1.8428464, 3.1000004, -1.4275593, -1.0590416, -2.1916666, 0, 2.1916666, 0, -0.09345329, -1.3166668, -0.16093141, 0, 0),
+"times": PackedFloat32Array(0, 12.066667, 21.266666, 30.033333)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Subtitles/Panel/SubtitleLabel:text")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.3666666, 7.5333333, 11.233334, 16.6, 21.8, 27.100002, 30.766666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "I've been tracking a strange signal... Like the WOW! signal, but coming from somewhere on Earth.", "", "I've traced it here, to the bottom of the ocean a few miles offshore.", "", "My tracker indicates the signal's source is precisely 100 meters beneath me.", "", "For science!"]
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("diver_rough:position:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(-7.9689083, -0.25, 0, 0.25, 0, -8.022379, -0.12777774, 0.008911769, 0, 0, -8.022379, -0.13888931, 0, 0, 0),
+"times": PackedFloat32Array(31.666668, 32.433334, 32.866665)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("diver_rough:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(0.8516978, -0.25, 0, 0.25, 0, 0.7618481, -0.12777774, 0.014974953, 0, 0, -0.7701876, -0.13888931, 0.25533926, 0, 0),
+"times": PackedFloat32Array(31.666668, 32.433334, 32.866665)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("diver_rough:position:z")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(-1.0212405, -0.25, 0, 0.25, 0, -1.0212405, -0.12777774, 0, 0, 0, -1.0212405, -0.13888931, 0, 0, 0),
+"times": PackedFloat32Array(31.666668, 32.433334, 32.866665)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("diver_rough:rotation:x")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-4.9303807e-32, -0.25, 0, 0.25, 0, 1.4234383, -0.12777774, -0.23723973, 0, 0, 1.4234383, -0.13888931, 0, 0, 0),
+"times": PackedFloat32Array(31.666668, 32.3, 32.866665)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("diver_rough:rotation:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-1.5707964, -0.25, 0, 0.25, 0, -1.5707966, -0.12777774, 3.973643e-08, 0, 0, -1.5707966, -0.13888931, 0, 0, 0),
+"times": PackedFloat32Array(31.666668, 32.3, 32.866665)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("diver_rough:rotation:z")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -2.944835e-07, -0.12777774, 4.9080583e-08, 0, 0, -2.944835e-07, -0.13888931, 0, 0, 0),
+"times": PackedFloat32Array(31.666668, 32.3, 32.866665)
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("IntroText:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 4.6666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("IntroText/PressSpace:modulate:a")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4, 0.6666667, 1, 1.4000001, 1.8666668, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("boat/machine:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 23.866667, 31.7667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-8.87, -3.381, 0), Vector3(-8.87, -3.381, 0), Vector3(-8.87, -5.317, 0)]
+}
+tracks/14/type = "method"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath(".")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(3.3666666, 11.2, 21.766666, 30.833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["I've been tracking a strange signal... Like the WOW! signal, but coming from somewhere on Earth."],
+"method": &"subtitle"
+}, {
+"args": ["I've traced it here, to the bottom of the ocean a few miles offshore."],
+"method": &"subtitle"
+}, {
+"args": ["My tracker indicates the signal's source is precisely 100 meters beneath me."],
+"method": &"subtitle"
+}, {
+"args": ["For science!"],
+"method": &"subtitle"
+}]
+}
+tracks/15/type = "method"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("SplashSFX")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(32.733334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nn7w8"]
+_data = {
+&"RESET": SubResource("Animation_rsiac"),
+&"intro_fly": SubResource("Animation_3bmuq")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_alxvg"]
+viewport_path = NodePath("IntroText/Title/TitleSubviewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_geirw"]
+viewport_path = NodePath("IntroText/PressSpace/InstructionsSubviewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3bmuq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="IntroScene" type="Node3D" unique_id=49816011]
+script = ExtResource("1_3va54")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1839632604]
+environment = SubResource("Environment_rsiac")
+
+[node name="IntroAnimation" type="AnimationPlayer" parent="." unique_id=698411085]
+libraries/ = SubResource("AnimationLibrary_nn7w8")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1053069427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.786, 0.154, 15.695)
+script = ExtResource("2_m5wfd")
+
+[node name="TargetTrack" type="Node3D" parent="CameraRig" unique_id=2034042878]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/TargetTrack" unique_id=1588648599]
+transform = Transform3D(0.98162687, 0.19080894, 0, -0.19080894, 0.98162687, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CameraTarget" type="Node3D" parent="." unique_id=1819893781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8836846, 1.9836252, 0.35136783)
+
+[node name="Water" parent="." unique_id=1503870699 instance=ExtResource("3_y54cu")]
+
+[node name="boat" parent="." unique_id=328070277 instance=ExtResource("4_okx0l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83122826, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="boat" unique_id=891174910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.013098, 3.7557116, 0)
+
+[node name="machine" parent="boat" unique_id=1174263384 instance=ExtResource("5_5aqi8")]
+transform = Transform3D(0.016527573, 0, 0.9998634, 0, 1, 0, -0.9998634, 0, 0.016527573, -8.87, -3.381, 0)
+
+[node name="diver_rough" parent="." unique_id=1685698767 instance=ExtResource("6_rab43")]
+transform = Transform3D(-4.371139e-08, 4.9303807e-32, -1, 0, 1, 4.9303807e-32, 1, 2.155138e-39, -4.371139e-08, -7.9689083, 0.8516978, -1.0212405)
+
+[node name="IntroText" type="Node3D" parent="." unique_id=25348763]
+
+[node name="Title" type="Sprite3D" parent="IntroText" unique_id=1653801728]
+transform = Transform3D(0.9920816, 0.10077196, 0.07496132, -0.10105631, 0.99488086, -9.201093e-10, -0.074577555, -0.0075753126, 0.9971864, -8.649487, 0.65409523, 14.330419)
+texture = SubResource("ViewportTexture_alxvg")
+
+[node name="TitleSubviewport" type="SubViewport" parent="IntroText/Title" unique_id=2098138692]
+transparent_bg = true
+size = Vector2i(320, 100)
+
+[node name="Title - ANGLER" type="Label" parent="IntroText/Title/TitleSubviewport" unique_id=243264171]
+offset_right = 320.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.34802583, 0.7653079, 0.6211321, 1)
+theme_override_fonts/font = ExtResource("7_b2apm")
+theme_override_font_sizes/font_size = 96
+text = "Angler"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressSpace" type="Sprite3D" parent="IntroText" unique_id=515644335]
+transform = Transform3D(0.54, 0, 0, 0, 0.53999996, 0, 0, 0, 0.54, -8.551483, 0.06872952, 14.52028)
+pixel_size = 0.002
+texture = SubResource("ViewportTexture_geirw")
+
+[node name="InstructionsSubviewport" type="SubViewport" parent="IntroText/PressSpace" unique_id=1070817650]
+transparent_bg = true
+size = Vector2i(800, 100)
+
+[node name="Title - ANGLER" type="Label" parent="IntroText/PressSpace/InstructionsSubviewport" unique_id=2098926713]
+offset_right = 320.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_b2apm")
+theme_override_font_sizes/font_size = 96
+text = "press space to play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitles" type="CanvasLayer" parent="." unique_id=1521593814]
+visible = false
+
+[node name="Panel" type="Panel" parent="Subtitles" unique_id=1028747934]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3bmuq")
+
+[node name="SubtitleLabel" type="Label" parent="Subtitles/Panel" unique_id=802037642]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -541.0
+offset_top = -243.0
+offset_right = 541.0
+offset_bottom = -78.303345
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.6693, 0.97, 0.7996034, 0.7058824)
+theme_override_fonts/font = ExtResource("8_r4p5a")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SplashSFX" type="AudioStreamPlayer3D" parent="." unique_id=1368508658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.736328, 1.0286865, 0)
+stream = ExtResource("9_m5wfd")
+
+[node name="SeaAndGullSounds" type="AudioStreamPlayer3D" parent="." unique_id=1629564163]
+stream = ExtResource("10_y54cu")
+attenuation_model = 3
+volume_db = -5.0
+autoplay = true
+parameters/looping = true

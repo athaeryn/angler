@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://2lvds2w7gpwm"]
+
+[ext_resource type="Script" uid="uid://dueojjdyanaxt" path="res://Scripts/camera_prototype.gd" id="1_wweer"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wweer"]
+size = Vector3(0.125, 0.125, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xekb1"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="PrismMesh" id="PrismMesh_wweer"]
+size = Vector3(0.2, 0.2, 16.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bpak3"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_bpak3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TargetMesh:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fkgbp"]
+resource_name = "move"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TargetMesh:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.0000002, 4, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.5664747, 1.1799169, 0), Vector3(-4.9151545, -3.7374635, 0), Vector3(2.5083108, -2.3918366, -4.7683716e-07), Vector3(2.225948, 1.385746, -2.9354167), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6gset"]
+_data = {
+&"RESET": SubResource("Animation_bpak3"),
+&"move": SubResource("Animation_fkgbp")
+}
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wweer"]
+
+[sub_resource type="Sky" id="Sky_xekb1"]
+sky_material = SubResource("ProceduralSkyMaterial_wweer")
+
+[sub_resource type="Environment" id="Environment_bpak3"]
+background_mode = 2
+sky = SubResource("Sky_xekb1")
+
+[sub_resource type="TorusMesh" id="TorusMesh_wweer"]
+
+[node name="Node3D" type="Node3D" unique_id=437521772]
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1808752888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.721382, 0, 0)
+script = ExtResource("1_wweer")
+
+[node name="Horizontal" type="Node3D" parent="CameraRig" unique_id=465836059]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, 0, 0)
+
+[node name="HorizontalIndicator" type="MeshInstance3D" parent="CameraRig/Horizontal" unique_id=398835085]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_wweer")
+
+[node name="Vertical" type="Node3D" parent="CameraRig/Horizontal" unique_id=2097189318]
+
+[node name="CameraStandin" type="MeshInstance3D" parent="CameraRig/Horizontal/Vertical" unique_id=2015840574]
+transform = Transform3D(-1.6420274e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.3711385e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_xekb1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraRig/Horizontal/Vertical/CameraStandin" unique_id=1119200471]
+transform = Transform3D(-1.0490733e-08, 0, 0.24, 0, 0.24, 0, -0.24, 0, -1.0490733e-08, 1.5672234, -1.5566636e-29, -4.3816184e-15)
+mesh = SubResource("PrismMesh_wweer")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/Horizontal/Vertical" unique_id=1781969221]
+transform = Transform3D(-0.99999976, 0, 8.7422755e-08, 0, 1, 0, -8.7422755e-08, 0, -0.99999976, 0, 0, 0)
+current = true
+
+[node name="Target" type="Node3D" parent="." unique_id=365151588]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.78473663, 0, 0)
+
+[node name="TargetMesh" type="MeshInstance3D" parent="Target" unique_id=501549109]
+mesh = SubResource("BoxMesh_bpak3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Target" unique_id=1137458181]
+libraries/ = SubResource("AnimationLibrary_6gset")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1785446660]
+environment = SubResource("Environment_bpak3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1532889095]
+transform = Transform3D(-1.223919e-07, -0.99999994, 0, 2.8000002, -4.3711385e-08, 0, 0, 0, 3.3, 7.9972687, -1.862381, 0)
+mesh = SubResource("TorusMesh_wweer")

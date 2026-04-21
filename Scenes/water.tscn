@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://drpek3dh82o7w"]
+
+[ext_resource type="Script" uid="uid://vbteomjfq0l7" path="res://Scripts/water.gd" id="1_slmpt"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3bmuq"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nn7w8"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_3bmuq")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b26wi"]
+albedo_color = Color(0.2784314, 0.21176471, 0.6039216, 1)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_nn7w8")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ewknp"]
+
+[sub_resource type="Animation" id="Animation_a7jvs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material_override:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pgam6"]
+resource_name = "flow"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material_override:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_itfcf"]
+_data = {
+&"RESET": SubResource("Animation_a7jvs"),
+&"flow": SubResource("Animation_pgam6")
+}
+
+[node name="Water" type="MeshInstance3D" unique_id=1503870699]
+transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_b26wi")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ewknp")
+script = ExtResource("1_slmpt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2076530302]
+libraries/ = SubResource("AnimationLibrary_itfcf")
+speed_scale = 0.004

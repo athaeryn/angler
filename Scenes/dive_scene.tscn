@@ -1,0 +1,571 @@
+[gd_scene format=3 uid="uid://dsvikisxfwfj2"]
+
+[ext_resource type="Script" uid="uid://dhqtmb78emddd" path="res://Scripts/dive_scene.gd" id="1_6ov7j"]
+[ext_resource type="PackedScene" uid="uid://bfskucn1eubif" path="res://Scenes/chain.tscn" id="2_m3duk"]
+[ext_resource type="Script" uid="uid://cxpxen7oxv5k8" path="res://Scripts/passing_objects.gd" id="3_4ye7e"]
+[ext_resource type="PackedScene" uid="uid://bj5sr4u1g8yiy" path="res://Scenes/passing_section.tscn" id="4_mcs85"]
+[ext_resource type="PackedScene" uid="uid://brjgw26qwu71w" path="res://Scenes/shark.tscn" id="5_comjd"]
+[ext_resource type="Script" uid="uid://m10eelo6g0el" path="res://Scripts/ufo_passing_section.gd" id="6_m3duk"]
+[ext_resource type="PackedScene" uid="uid://dhjduuq6nshp5" path="res://Assets/Models/Seafloor/seafloor.glb" id="6_ovlc3"]
+[ext_resource type="PackedScene" uid="uid://djqal5uns3ndi" path="res://Scenes/ufo.tscn" id="7_qrq7p"]
+[ext_resource type="Script" uid="uid://c6roitt0cppfe" path="res://Scripts/diver.gd" id="8_c4jmx"]
+[ext_resource type="PackedScene" uid="uid://cthd53rh5wken" path="res://Assets/Models/Machine/machine.glb" id="9_iqcdb"]
+[ext_resource type="PackedScene" uid="uid://crrakc32rdxc" path="res://Scenes/goggle_camera.tscn" id="10_uwfpu"]
+[ext_resource type="Script" uid="uid://8ur4vrij51w0" path="res://Scripts/camera_rig.gd" id="11_7c2jb"]
+[ext_resource type="FontFile" uid="uid://7jntr25mf3l3" path="res://Assets/Fonts/LibreBaskerville-Regular.otf" id="12_ltjor"]
+[ext_resource type="AudioStream" uid="uid://dyvb33j2qvs3w" path="res://Assets/Audio/loop_bubbles_02.ogg" id="14_4ye7e"]
+[ext_resource type="AudioStream" uid="uid://b8l3jq2e1t4q" path="res://Assets/Audio/loop_water_01.ogg" id="15_mcs85"]
+
+[sub_resource type="Environment" id="Environment_80nbo"]
+background_mode = 1
+background_color = Color(0.15179999, 0.22885, 0.46, 1)
+ambient_light_color = Color(0.096864335, 0.4046757, 0.75554115, 1)
+fog_enabled = true
+fog_light_color = Color(0.053760007, 0.009599998, 0.12, 1)
+fog_light_energy = 0.91
+fog_density = 1.0
+fog_height = 2.0
+fog_height_density = -0.3575
+volumetric_fog_density = 1.0
+volumetric_fog_albedo = Color(0.1304003, 0.006426935, 0.23062223, 1)
+volumetric_fog_length = 4.0
+
+[sub_resource type="Animation" id="Animation_3ps1u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("shark:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-6.64657, 0, -1.1248531)]
+}
+
+[sub_resource type="Animation" id="Animation_4l8ha"]
+resource_name = "run"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("shark:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-6.64657, 0, -1.1248531), Vector3(7.408203, 0, -1.1248531)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.099999994, 8.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"start_looking"
+}, {
+"args": [],
+"method": &"stop_looking"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.7, 8, 14.366667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Oh god oh god oh god", 4.0],
+"method": &"subtitle"
+}, {
+"args": ["Well, if it wanted to eat me I wouldn't make it to the surface in time...", 6.0],
+"method": &"subtitle"
+}, {
+"args": ["I've got to keep going.", 5.0],
+"method": &"subtitle"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nskt2"]
+_data = {
+&"RESET": SubResource("Animation_3ps1u"),
+&"run": SubResource("Animation_4l8ha")
+}
+
+[sub_resource type="Animation" id="Animation_glfcj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LookTarget:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.76867676, -6.9625854, -1.3621826)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LookTarget:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.19158268, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LookTarget:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-7.195214, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LookTarget:position:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.04969585, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_m3duk"]
+resource_name = "end_sequence"
+length = 20.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"start_looking"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UFO")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.76666665, 2.1666665, 3.7, 5.2000003, 6.8333335, 8.733334, 10.666667, 12.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [0, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [1, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [2, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [3, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [4, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [5, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [6, 200.0],
+"method": &"set_light_energy"
+}, {
+"args": [7, 200.0],
+"method": &"set_light_energy"
+}]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LookTarget:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 2, 0, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(-1.4124472, 0, 0, 0.1388889, 0.20347744, -1.4124472, 0, 0, 0.1388889, 0.20347744, -0.19158268, -0.25, 0, 0.25, 0, -2.4497614, -0.16666667, 0.44602042, 0.055555545, -0.14867344, -3.7597458, -0.07222222, 0.5632554, 0, 0, -3.759747, -0.20000005, 0.33590087, 0.0666666, -0.11196682, -6.446952, -0.08888885, 0.44786766, 0, 0, -6.446952, -0.18888895, 0, 0, 0, -6.446952, -0.044444483, 0, 0, 0, -5.6250815, -0.24444446, -0.13697839, 0, 0, -5.7919374, -0.066666685, 0.027809303, 0, 0, -4.5116634, -0.25555548, -0.213379, 0, 0, -2.1885564, -0.1055557, -0.3871845, 0, 0, -3.084113, -0.22222218, 0.14925942, 0, 0, 0.7125466, -0.11666664, -0.6327766, 0, 0, 0.061324775, -0.2388889, 0.10853697, 0, 0, 1.4257207, -0.09444444, -0.22739933, 0, 0, -2.7118506, -0.53888893, 0.6895952, 0, 0),
+"times": PackedFloat32Array(0.033333335, 0.8333334, 1.2, 2.2, 2.5333333, 3.7333336, 4.133333, 5.266667, 5.533334, 7.0000005, 7.4000006, 8.933333, 9.566668, 10.900001, 11.6, 13.033334, 13.6, 16.833334)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LookTarget:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 2, 0, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(-7.1952143, 0, 0, 0.1388889, 7.947287e-08, -7.1952143, 0, 0, 0.1388889, 7.947287e-08, -7.195214, -0.25, 0, 0.25, 0, -7.195214, -0.16666667, -5.960465e-08, 0.055555545, 1.9868212e-08, -7.1952133, -0.07222222, -7.947286e-08, 0, 0, -6.993631, -0.20000005, -0.025197813, 0.0666666, 0.008399261, -6.993631, -0.08888885, 0, 0, 0, -6.8964314, -0.18888895, -0.016199907, 0, 0, -6.8964314, -0.044444483, 0, 0, 0, -6.8964314, -0.24444446, 0, 0, 0, -6.8964314, -0.066666685, 0, 0, 0, -6.8964314, -0.25555548, 0, 0, 0, -6.896432, -0.1055557, 7.947286e-08, 0, 0, -6.357752, -0.22222218, -0.08978002, 0, 0, -6.5516653, -0.11666664, 0.03231891, 0, 0, -6.5516653, -0.2388889, 0, 0, 0, -6.551666, -0.09444444, 7.947287e-08, 0, 0, -6.5516653, -0.53888893, -7.947286e-08, 0, 0),
+"times": PackedFloat32Array(0.033333335, 0.8333334, 1.2, 2.2, 2.5333333, 3.7333336, 4.133333, 5.266667, 5.533334, 7.0000005, 7.4000006, 8.933333, 9.566668, 10.900001, 11.6, 13.033334, 13.6, 16.833334)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LookTarget:position:z")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 2, 0, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(-1.8572117, 0, 0, 0.1388889, 0.31781796, -1.8572117, 0, 0, 0.1388889, 0.31781796, 0.04969585, -0.25, 0, 0.25, 0, -0.8552347, -0.16666667, -0.15011872, 0.055555545, 0.050039563, 1.2506455, -0.07222222, -0.2123373, 0, 0, 0.25562453, -0.20000005, 0.213122, 0.0666666, -0.07104058, -0.45432985, -0.08888885, 0.28416258, 0, 0, -0.84594595, -0.18888895, 0.06526935, 0, 0, -3.643489, -0.044444483, 0.4662572, 0, 0, -3.2312117, -0.24444446, -0.068712875, 0, 0, -7.227793, -0.066666685, 0.6660969, 0, 0, -5.8025527, -0.25555548, -0.2375401, 0, 0, -7.8459945, -0.1055557, 0.34057364, 0, 0, -7.6693377, -0.22222218, -0.029442787, 0, 0, -5.6197915, -0.11666664, -0.34159103, 0, 0, -5.222648, -0.2388889, -0.06619056, 0, 0, -2.0812795, -0.09444444, -0.5235615, 0, 0, -3.0924537, -0.53888893, 0.16852903, 0, 0),
+"times": PackedFloat32Array(0.033333335, 0.8333334, 1.2, 2.2, 2.5333333, 3.7333336, 4.133333, 5.266667, 5.533334, 7.0000005, 7.4000006, 8.933333, 9.566668, 10.900001, 11.6, 13.033334, 13.6, 16.833334)
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../..")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.0666667, 13.9, 16.833334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["!!!", 2.0],
+"method": &"subtitle"
+}, {
+"args": ["Oh god, it's pulling me in!!", 10.0],
+"method": &"subtitle"
+}, {
+"args": [],
+"method": &"end_dive"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_nskt2"]
+resource_name = "run"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LookTarget:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.19999999, 1.2, 2.833333, 3.5333333, 4.8, 6.8333335, 9.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.76867676, -6.9625854, -1.3621826), Vector3(-0.76867676, -6.9625854, -1.3621826), Vector3(-3.392212, -6.3925767, -3.709011), Vector3(-3.392212, -6.3925767, -3.709011), Vector3(-5.541459, -7.0090833, -1.1692321), Vector3(-0.76867676, -6.9625854, -1.3621826), Vector3(-0.76867676, -6.9625854, -1.3621826)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 6.5, 9.533334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"start_looking"
+}, {
+"args": [],
+"method": &"look_at_machine"
+}, {
+"args": [],
+"method": &"start_looking"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_glfcj"]
+_data = {
+&"RESET": SubResource("Animation_glfcj"),
+&"end_sequence": SubResource("Animation_m3duk"),
+&"run": SubResource("Animation_nskt2")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1w6tw"]
+viewport_path = NodePath("Diver/machine/Screen/MachineSubViewport")
+
+[sub_resource type="BoxMesh" id="BoxMesh_nskt2"]
+size = Vector3(0.005, 0.013, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glfcj"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_4l8ha"]
+size = Vector3(0.2, 0.2, 0.3)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x78bp"]
+emission_shape = 2
+emission_sphere_radius = 3.0
+gravity = Vector3(0, 1, 0)
+scale_min = 0.02
+scale_max = 0.099999994
+turbulence_enabled = true
+turbulence_noise_strength = 0.05
+turbulence_noise_scale = 1.0
+turbulence_noise_speed_random = 0.01
+
+[sub_resource type="Gradient" id="Gradient_3ps1u"]
+colors = PackedColorArray(0.5859, 0.93, 0.87264997, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4l8ha"]
+gradient = SubResource("Gradient_3ps1u")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.732906, 0.28418803)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nskt2"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_4l8ha")
+
+[sub_resource type="QuadMesh" id="QuadMesh_glfcj"]
+material = SubResource("StandardMaterial3D_nskt2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwboh"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="DiveScene" type="Node3D" unique_id=2026294689]
+script = ExtResource("1_6ov7j")
+stop_depth = 98.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=335047436]
+environment = SubResource("Environment_80nbo")
+
+[node name="DivePhysics" type="Node3D" parent="." unique_id=1195319772]
+
+[node name="Chain0" parent="DivePhysics" unique_id=1940148097 instance=ExtResource("2_m3duk")]
+
+[node name="PassingObjects" type="Node3D" parent="DivePhysics" unique_id=984112300]
+script = ExtResource("3_4ye7e")
+
+[node name="SharkEncounter1" parent="DivePhysics/PassingObjects" unique_id=1460493853 node_paths=PackedStringArray("look_at_target", "animation_player") instance=ExtResource("4_mcs85")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42461872)
+depth = 43.0
+look_at_target = NodePath("shark/LookAtMe")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="shark" parent="DivePhysics/PassingObjects/SharkEncounter1" unique_id=2096622765 instance=ExtResource("5_comjd")]
+transform = Transform3D(-0.03969584, 0, 0.9992118, 0, 1, 0, -0.9992118, 0, -0.03969584, -6.64657, 0, -1.1248531)
+
+[node name="LookAtMe" type="Marker3D" parent="DivePhysics/PassingObjects/SharkEncounter1/shark" unique_id=1394913999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12619352, 0, 1.3360853)
+gizmo_extents = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DivePhysics/PassingObjects/SharkEncounter1" unique_id=70948968]
+libraries/ = SubResource("AnimationLibrary_nskt2")
+
+[node name="UFOEncounter" parent="DivePhysics/PassingObjects" unique_id=1854777775 node_paths=PackedStringArray("machine_screen_target", "look_at_target", "animation_player") instance=ExtResource("4_mcs85")]
+script = ExtResource("6_m3duk")
+machine_screen_target = NodePath("../../../Diver/machine/Screen/LookAtMachineScreen")
+end_sequence_trigger_depth = 95.0
+depth = 92.5
+look_at_target = NodePath("LookTarget")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="LookTarget" type="Marker3D" parent="DivePhysics/PassingObjects/UFOEncounter" unique_id=1373488200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19158268, -7.195214, 0.04969585)
+gizmo_extents = 1.0
+
+[node name="seafloor" parent="DivePhysics/PassingObjects/UFOEncounter" unique_id=1693724772 instance=ExtResource("6_ovlc3")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.23133802, -7.888916, -0.57772946)
+
+[node name="UFO" parent="DivePhysics/PassingObjects/UFOEncounter" unique_id=1636449107 instance=ExtResource("7_qrq7p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.383783, -7.085541, -4.055993)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DivePhysics/PassingObjects/UFOEncounter" unique_id=1593901922]
+libraries/ = SubResource("AnimationLibrary_glfcj")
+
+[node name="LookAtDepths" type="Marker3D" parent="." unique_id=640536732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31107134, 2.1063304, -0.4039675)
+gizmo_extents = 0.5
+
+[node name="Diver" type="Node3D" parent="." unique_id=737849746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+script = ExtResource("8_c4jmx")
+
+[node name="machine" parent="Diver" unique_id=2036512403 instance=ExtResource("9_iqcdb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002592802, -4, 0.0026671886)
+
+[node name="Screen" type="Sprite3D" parent="Diver/machine" unique_id=68385686]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.1381235, 0.06213379)
+pixel_size = 0.000115
+texture = SubResource("ViewportTexture_1w6tw")
+
+[node name="LookAtMachineScreen" type="Marker3D" parent="Diver/machine/Screen" unique_id=1657621900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024451047, 0.10310191, 0)
+gizmo_extents = 0.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Diver/machine/Screen" unique_id=306877014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010986328, 0.005218506)
+light_color = Color(0.39440003, 0.68, 0.561, 1)
+light_energy = 0.1
+omni_range = 0.5154378
+
+[node name="MachineSubViewport" type="SubViewport" parent="Diver/machine/Screen" unique_id=1141724817]
+transparent_bg = true
+size = Vector2i(256, 256)
+
+[node name="TopLabel" type="Label" parent="Diver/machine/Screen/MachineSubViewport" unique_id=666368909]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -82.0
+offset_top = 30.0
+offset_right = 82.0
+offset_bottom = 53.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Distance to signal"
+uppercase = true
+
+[node name="MachineDistanceLabel" type="Label" parent="Diver/machine/Screen/MachineSubViewport" unique_id=1136269704]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 96
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomLabel" type="Label" parent="Diver/machine/Screen/MachineSubViewport" unique_id=1977698236]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -30.5
+offset_top = -23.0
+offset_right = 30.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "meters
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Head" type="Node3D" parent="Diver" unique_id=780264263]
+transform = Transform3D(0.8762524, 0.21087186, -0.43326026, 0.3826948, 0.24179867, 0.89167136, 0.2927902, -0.9471359, 0.1311771, -0.16135064, 0.3666997, 0.044158697)
+
+[node name="Eyes" type="Node3D" parent="Diver/Head" unique_id=1231871458]
+
+[node name="CameraRig" type="Node3D" parent="Diver" unique_id=1035592047]
+transform = Transform3D(-4.3711385e-08, 0, 1, 0, 1, 0, -0.99999994, 0, -4.371139e-08, -0.15168756, 0.3666997, 0.06557405)
+script = ExtResource("11_7c2jb")
+
+[node name="Horizontal" type="Node3D" parent="Diver/CameraRig" unique_id=211436308]
+transform = Transform3D(-4.37114e-08, 0, 1.0000002, 0, 1, 0, -1.0000002, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="HorizontalIndicator" type="MeshInstance3D" parent="Diver/CameraRig/Horizontal" unique_id=2042780675]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_nskt2")
+
+[node name="Vertical" type="Node3D" parent="Diver/CameraRig/Horizontal" unique_id=351975910]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 0, 0, 0)
+
+[node name="CameraStandin" type="MeshInstance3D" parent="Diver/CameraRig/Horizontal/Vertical" unique_id=1059984980]
+transform = Transform3D(-1.6420274e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.3711385e-08, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_glfcj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Diver/CameraRig/Horizontal/Vertical/CameraStandin" unique_id=1657073255]
+transform = Transform3D(-1.0490733e-08, 0.24, -2.9271522e-08, 0, -1.0490733e-08, -0.66965437, -0.23999998, -1.0490733e-08, 1.2794989e-15, -0.025, 0.098, 0)
+mesh = SubResource("PrismMesh_4l8ha")
+
+[node name="GoggleCamera" parent="Diver/CameraRig/Horizontal/Vertical" unique_id=1306493268 instance=ExtResource("10_uwfpu")]
+transform = Transform3D(-0.99999976, -8.7422734e-08, 2.3495623e-14, -8.7422755e-08, 0.9999999, -1.7484552e-07, 1.6121539e-14, -1.7484555e-07, -1, -0.042479157, -0.0073877648, 0)
+fov = 80.8
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Diver/CameraRig/Horizontal/Vertical/GoggleCamera" unique_id=638488697]
+transform = Transform3D(0.9862818, 0.12922934, 0.102702774, -0.1358017, 0.9889307, 0.059782796, -0.093840286, -0.07290992, 0.99291384, 0.0065938234, 0.004129648, -0.067994595)
+light_energy = 3.0
+light_size = 0.133
+spot_range = 8.540567
+spot_attenuation = -0.3
+spot_angle = 34.953735
+
+[node name="Motes" type="GPUParticles3D" parent="." unique_id=1888334400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.366323, 0)
+amount = 40
+lifetime = 10.0
+transform_align = 1
+process_material = SubResource("ParticleProcessMaterial_x78bp")
+draw_pass_1 = SubResource("QuadMesh_glfcj")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=44648380]
+
+[node name="Panel" type="Panel" parent="HUD" unique_id=1194477047]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iwboh")
+
+[node name="DepthTitleLabel" type="Label" parent="HUD/Panel" unique_id=92663255]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 33.0
+offset_right = 143.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.20392157)
+theme_override_fonts/font = ExtResource("12_ltjor")
+theme_override_font_sizes/font_size = 32
+text = "Depth"
+
+[node name="DepthLabel" type="Label" parent="HUD/Panel" unique_id=1452078200]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 80.0
+offset_right = 162.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6117647)
+theme_override_fonts/font = ExtResource("12_ltjor")
+theme_override_font_sizes/font_size = 32
+text = "300m"
+
+[node name="BubbleSound" type="AudioStreamPlayer3D" parent="." unique_id=491272236]
+stream = ExtResource("14_4ye7e")
+attenuation_model = 3
+volume_db = -12.0
+autoplay = true
+parameters/looping = true
+
+[node name="WaterSound" type="AudioStreamPlayer3D" parent="." unique_id=833965394]
+stream = ExtResource("15_mcs85")
+attenuation_model = 3
+volume_db = -8.0
+autoplay = true
+parameters/looping = true

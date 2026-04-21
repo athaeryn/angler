@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bfskucn1eubif"]
+
+[ext_resource type="PackedScene" uid="uid://ttyjtx34qy66" path="res://Assets/Models/Chain/chain.glb" id="1_1rawk"]
+
+[node name="chain" type="Node3D" unique_id=540981724]
+
+[node name="chain" parent="." unique_id=182499016 instance=ExtResource("1_1rawk")]

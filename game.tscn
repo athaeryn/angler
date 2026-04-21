@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ckl37kpbdweae"]
+
+[ext_resource type="Script" uid="uid://dtmxg4yi5ldh7" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="FontFile" uid="uid://7jntr25mf3l3" path="res://Assets/Fonts/LibreBaskerville-Regular.otf" id="2_feb5d"]
+[ext_resource type="AudioStream" uid="uid://b6byph0cj52ya" path="res://Assets/Audio/Score.ogg" id="4_7jktm"]
+[ext_resource type="Shader" uid="uid://c4qnxl50mdp2q" path="res://game.gdshader" id="4_fc0e3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc0e3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jktm"]
+shader = ExtResource("4_fc0e3")
+shader_parameter/r_displacement = Vector2(3, 0)
+shader_parameter/g_displacement = Vector2(0, 0)
+shader_parameter/b_displacement = Vector2(-3, 0)
+
+[node name="Game" type="Node" unique_id=313192341]
+script = ExtResource("1_feb5d")
+
+[node name="World" type="Node" parent="." unique_id=1309388671]
+
+[node name="Subtitles" type="CanvasLayer" parent="." unique_id=241094450]
+
+[node name="Panel" type="Panel" parent="Subtitles" unique_id=1391646797]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fc0e3")
+
+[node name="SubtitleLabel" type="Label" parent="Subtitles/Panel" unique_id=1451083398]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -541.0
+offset_top = -243.0
+offset_right = 541.0
+offset_bottom = -78.303345
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.6693, 0.97, 0.7996034, 0.7058824)
+theme_override_fonts/font = ExtResource("2_feb5d")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="Subtitles" unique_id=913504214]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=487128445]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=347132440]
+material = SubResource("ShaderMaterial_7jktm")
+custom_minimum_size = Vector2(1920, 1090)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScorePlayer" type="AudioStreamPlayer3D" parent="." unique_id=991307934]
+stream = ExtResource("4_7jktm")
+attenuation_model = 3
+autoplay = true
+parameters/looping = true

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://brjgw26qwu71w"]
+
+[ext_resource type="PackedScene" uid="uid://ct44cudy5u4n6" path="res://Assets/Models/Shark/shark.glb" id="1_03h2o"]
+[ext_resource type="Script" uid="uid://bfj6twrdy0gtd" path="res://Scripts/shark.gd" id="2_87kak"]
+
+[node name="shark" unique_id=2096622765 instance=ExtResource("1_03h2o")]
+script = ExtResource("2_87kak")
+
+[node name="Skeleton3D" parent="SharkArmature" parent_id_path=PackedInt32Array(1899697758) index="0" unique_id=515500782]
+bones/1/rotation = Quaternion(0.99725014, 0.07410955, -5.5965074e-07, -2.2568894e-07)
+bones/2/rotation = Quaternion(-8.1671736e-08, 2.3884928e-08, 0.13357432, 0.9910388)
+bones/3/rotation = Quaternion(1.574963e-07, -3.6421066e-15, 0.22019581, 0.9754557)
+bones/4/rotation = Quaternion(-8.304583e-08, 7.15381e-15, -0.11610646, 0.9932368)
+bones/5/rotation = Quaternion(0.9978952, 0.06484734, -7.751535e-07, 4.170435e-07)
